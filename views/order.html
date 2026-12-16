@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Order | Diamond Table</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .track-wrap {
+      max-width: 720px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
+    .track-card {
+      background: #fff;
+      border: 1px solid var(--dt-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--dt-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .track-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--dt-border);
+      padding-bottom: 14px;
+    }
+    .order-code {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--dt-green);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--dt-green-soft);
+      color: var(--dt-green);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1b8a3a;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .step-item {
+      background: #f5f2ea;
+      border: 1px solid var(--dt-border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--dt-muted);
+    }
+    .step-item.done {
+      background: var(--dt-green-soft);
+      border-color: #9ec4a7;
+      color: var(--dt-green);
+    }
+    .step-item.current {
+      background: var(--dt-green);
+      border-color: var(--dt-green);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(19, 53, 29, 0.22);
+    }
+    .step-icon {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+    .rejected-box {
+      background: var(--dt-danger-soft);
+      border: 1px solid #f5bcbc;
+      color: var(--dt-danger);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      background: var(--dt-bg);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--dt-border);
+      font-size: 0.9rem;
+    }
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--dt-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .items-table th, .items-table td {
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--dt-border);
+      text-align: left;
+    }
+    .items-table th:last-child, .items-table td:last-child {
+      text-align: right;
+    }
+    .back-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--dt-green);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+    @media (max-width: 560px) {
+      .track-wrap {
+        margin: 16px auto 48px;
+        padding: 0 12px;
+      }
+      .track-card {
+        padding: 16px;
+        border-radius: 16px;
+        gap: 16px;
+      }
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-link">
+        <img src="/images/diamond-logo.jpg" alt="Diamond Table Logo" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-name">DIAMOND TABLE</span>
+          <span class="brand-loc">Live Order Status</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="tel:0911789468" class="phone-pill">📞 09 11 78 94 68</a>
+        <a href="/order" class="my-orders-pill">📦 My Orders</a>
+        <a href="/" class="cart-btn">← Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="track-wrap">
+    <div id="trackContent" class="track-card">
+      <p>Loading your Diamond Table order...</p>
+    </div>
+  </main>
+
+  <script src="/js/recent-orders.js"></script>
+  <script src="/js/order.js"></script>
+</body>
+</html>

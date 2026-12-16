@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diamond Table | Order Fresh Food Online — Addis Ababa</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-link">
+        <img src="/images/diamond-logo.jpg" alt="Diamond Table Logo" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-name">DIAMOND TABLE</span>
+          <span class="brand-loc">Hayahulet · In front of Tesheab Mall</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="tel:0911789468" class="phone-pill">📞 09 11 78 94 68</a>
+        <a href="tel:0973103721" class="phone-pill">📞 09 73 10 37 21</a>
+        <span id="headerStatusPill" class="header-status-pill open" title="Open 24 Hours (24/7)">
+          <span class="status-dot"></span>
+          <span id="headerStatusText">Open 24/7</span>
+        </span>
+        <a href="/order" id="headerMyOrdersBtn" class="my-orders-pill">
+          <span>📦 My Orders</span>
+          <span id="headerActiveOrdersBadge" class="orders-badge hidden">0</span>
+        </a>
+        <button id="openCartBtn" class="cart-btn" type="button" aria-label="Open Cart">
+          <span>🛒 Cart</span>
+          <span id="headerCartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="hero-tagline">✨ Trust our recipes</span>
+      <h1>Fresh Breakfast, Burgers, Pizza, Wraps &amp; Sandwiches</h1>
+      <div class="hero-badges">
+        <span class="hero-chip">📍 Hayahulet, Addis Ababa</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-toolbar">
+    <div class="toolbar-inner">
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Menu Categories"></div>
+      <div class="search-box">
+        <input id="menuSearch" type="search" placeholder="Search dishes..." />
+      </div>
+    </div>
+  </div>
+
+  <main id="menuContainer" class="main-content">
+    <p>Loading Diamond Table menu...</p>
+  </main>
+
+  <button id="mobileCartBar" class="mobile-cart-bar hidden" type="button">
+    <span id="mobileCartText">0 items in cart</span>
+    <span id="mobileCartTotal">View Cart →</span>
+  </button>
+
+  <!-- Slide-out Cart & Checkout Drawer -->
+  <div id="cartBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <h3 id="cartDrawerTitle">Your Diamond Table Order</h3>
+        <button id="closeCartBtn" class="close-drawer" type="button" aria-label="Close Cart">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cartError" class="error-banner hidden"></div>
+        <div id="cartItemsList" class="cart-items-list"></div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-group">
+            <label>Order Type</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" data-order-type="DELIVERY">🛵 Delivery</button>
+              <button type="button" class="seg-btn" data-order-type="TAKEAWAY">🛍️ Takeaway</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Full Name *</label>
+            <input id="customerName" name="customer_name" type="text" required placeholder="e.g. Abebe Bikila" />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Phone Number *</label>
+            <input id="customerPhone" name="customer_phone" type="tel" required placeholder="e.g. 0911223344" />
+          </div>
+
+          <div id="deliveryFields">
+            <div class="form-group">
+              <label for="zoneSelect">Delivery Neighborhood / Zone *</label>
+              <select id="zoneSelect" name="zone_id"></select>
+            </div>
+            <div class="form-group" style="margin-top: 10px;">
+              <label for="landmarkInput">Exact Address / Nearby Landmark *</label>
+              <input id="landmarkInput" name="landmark" type="text" placeholder="e.g. Hayahulet behind Capital Hotel, white gate" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Payment Method *</label>
+            <select id="paymentMethod" name="payment_method">
+              <option value="CASH">Cash on Delivery / Pickup</option>
+              <option value="TELEBIRR_TRANSFER">Telebirr / Bank Transfer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNotes">Order Notes (Optional)</label>
+            <textarea id="orderNotes" name="order_notes" rows="2" placeholder="e.g. Extra crispy fries, no onions, call when outside"></textarea>
+          </div>
+
+          <div class="totals-box">
+            <div class="totals-row">
+              <span>Food Subtotal</span>
+              <strong id="subtotalEtb">0 ETB</strong>
+            </div>
+            <div class="totals-row">
+              <span>Delivery Fee</span>
+              <strong id="deliveryFeeEtb">0 ETB</strong>
+            </div>
+            <div class="totals-row grand">
+              <span>Grand Total</span>
+              <span id="grandTotalEtb">0 ETB</span>
+            </div>
+          </div>
+
+          <button id="placeOrderBtn" class="submit-order-btn" type="submit">Place Order Now</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand-title"><strong>DIAMOND TABLE</strong> — <em>Trust our recipes</em></div>
+          <div class="footer-location-row">
+            <a
+              class="footer-map-icon"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Diamond+Table+Hayahulet+in+front+of+Tesheab+Mall+Addis+Ababa"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open in Google Maps"
+              aria-label="Open Diamond Table location in Google Maps"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </a>
+            <span class="footer-address-text">ሀያሁለት ከተሽአብ ሞል ፊት ለፊት · Hayahulet in front of Tesheab Mall, Addis Ababa</span>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <div id="footerSocialLinks" class="footer-social-row hidden" aria-label="Social Media"></div>
+          <div class="footer-phones">
+            <a href="tel:0911789468" class="footer-phone-link">📞 09 11 78 94 68</a>
+            <a href="tel:0973103721" class="footer-phone-link">📞 09 73 10 37 21</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-subline">
+        <span id="footerHoursNote">🕒 09:00–21:00 EAT / 3:00 LT–3:00 LT</span>
+        <span>•</span>
+        <span>🛵 Delivery</span>
+        <span>•</span>
+        <span>© 2026 Diamond Table</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/recent-orders.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

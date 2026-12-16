@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kitchen &amp; Cashier Dashboard | Diamond Table</title>
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside id="adminSidebar" class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <img src="/images/diamond-logo.jpg" alt="Diamond Table" />
+        <div>
+          <div style="font-weight:800;font-size:0.96rem;letter-spacing:0.03em;color:#fff;">DIAMOND TABLE</div>
+          <div style="font-size:0.74rem;color:rgba(255,255,255,0.68);">Hayahulet · Cashier &amp; Kitchen</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">ORDERS</div>
+      <nav class="sidebar-nav" aria-label="Order Status Filters">
+        <button class="side-item active" data-nav="ALL" type="button">
+          <span class="side-item-label">📋 All</span>
+          <span id="cntALL" class="side-badge">0</span>
+        </button>
+        <button class="side-item" data-nav="PENDING" type="button">
+          <span class="side-item-label">🔔 New (Pending)</span>
+          <span id="cntPENDING" class="side-badge">0</span>
+        </button>
+        <button class="side-item" data-nav="PREPARING" type="button">
+          <span class="side-item-label">🍳 Preparing</span>
+          <span id="cntPREPARING" class="side-badge">0</span>
+        </button>
+        <button class="side-item" data-nav="READY" type="button">
+          <span class="side-item-label">🛵 Ready / Out for Delivery</span>
+          <span id="cntREADY" class="side-badge">0</span>
+        </button>
+        <button class="side-item" data-nav="COMPLETED" type="button">
+          <span class="side-item-label">✅ Completed</span>
+          <span id="cntCOMPLETED" class="side-badge">0</span>
+        </button>
+        <button class="side-item" data-nav="REJECTED" type="button">
+          <span class="side-item-label">❌ Rejected</span>
+          <span id="cntREJECTED" class="side-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">MANAGEMENT</div>
+      <nav class="sidebar-nav" aria-label="Restaurant Management">
+        <button class="side-item" data-nav="MENU" type="button">
+          <span class="side-item-label">🍽️ Menu &amp; Daily Summary</span>
+        </button>
+        <button class="side-item" data-nav="SETTINGS" type="button">
+          <span class="side-item-label">🕒 Store Settings / Working Hours</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Africa/Addis_Ababa (EAT)</div>
+        <div id="sidebarClock" style="margin-top:2px;font-weight:700;color:#fff;">--:--</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+          <div>
+            <div style="font-weight:800;font-size:1.05rem;color:var(--ad-green);">Diamond Table Order Management</div>
+            <div style="font-size:0.78rem;color:var(--ad-muted);">Real-time Kitchen Queue &amp; Store Control</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="topbarHoursBadge" class="hours-pill open">🟢 Open 24/7</span>
+          <button id="soundToggleBtn" class="btn btn-sound" type="button">🔔 Enable Sound Alerts</button>
+          <button id="refreshBtn" class="btn btn-ghost" type="button">↻ Refresh</button>
+          <button id="logoutBtn" class="btn btn-ghost" type="button">Logout</button>
+        </div>
+      </header>
+      <div id="audioUnlockBanner" class="audio-unlock-banner hidden" role="button" tabindex="0">
+        🔇 Sound alerts are ON — <strong>tap anywhere</strong> to activate speaker audio after refresh
+      </div>
+
+      <main class="container">
+        <!-- Top KPI Summary Cards -->
+        <section class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Now</div>
+            <div id="kpiPending" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Today's Total Orders</div>
+            <div id="kpiTotalToday" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Completed Today</div>
+            <div id="kpiCompletedToday" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Today's Revenue</div>
+            <div id="kpiRevenueToday" class="kpi-val">0 ETB</div>
+          </div>
+        </section>
+
+        <!-- Prioritized Incoming & Active Orders Queue -->
+        <section id="activeQueuePanel" class="active-queue-card" aria-label="Incoming and Active Orders">
+          <div class="active-queue-head">
+            <div class="table-title-wrap">
+              <h2 id="activeQueueTitle">🔔 Incoming &amp; Active Orders</h2>
+              <span id="activeQueueCount" class="title-count-pill queue-pill">0</span>
+            </div>
+            <span class="active-queue-sub">Pending orders prioritized at top</span>
+          </div>
+          <div id="activeQueueList" class="active-queue-list"></div>
+        </section>
+
+        <!-- Orders Table View -->
+        <section id="ordersPanel" class="table-card">
+          <div class="table-toolbar">
+            <div class="table-title-wrap">
+              <h2 id="ordersTableTitle">All Orders</h2>
+              <span id="ordersTableCount" class="title-count-pill">0</span>
+            </div>
+            <div class="toolbar-controls">
+              <input id="orderSearchInput" class="toolbar-input" type="search" placeholder="Search by Order ID, name, or phone..." />
+              <select id="paymentFilterSelect" class="toolbar-select" aria-label="Filter by payment method">
+                <option value="ALL">All Payments</option>
+                <option value="CASH">Unpaid / Cash</option>
+                <option value="TELEBIRR_TRANSFER">Telebirr / Transfer</option>
+              </select>
+              <select id="dateFilterSelect" class="toolbar-select" aria-label="Filter by date">
+                <option value="ALL">All Dates</option>
+                <option value="TODAY">Today</option>
+                <option value="LAST7">Last 7 Days</option>
+              </select>
+              <button id="exportCsvBtn" class="btn btn-ghost" type="button">⬇ Export CSV</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>SL</th>
+                  <th>ORDER ID</th>
+                  <th>ORDER DATE</th>
+                  <th>CUSTOMER INFORMATION</th>
+                  <th>ITEMS &amp; ZONE</th>
+                  <th>TOTAL AMOUNT</th>
+                  <th>ORDER STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+          <div id="ordersPagination" class="table-pagination"></div>
+        </section>
+
+        <!-- Menu & Daily Summary Panel -->
+        <section id="menuPanel" class="menu-panel hidden">
+          <div class="menu-panel-top">
+            <div>
+              <h2 style="margin:0;color:var(--ad-green);font-size:1.2rem;">Menu Stock, Discounts &amp; Pricing Control</h2>
+              <div style="font-size:0.84rem;color:var(--ad-muted);">Toggle items Sold Out or schedule timed discounts (EAT) — updates customer website automatically.</div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input id="adminMenuSearch" type="search" placeholder="Filter menu items..." style="padding:8px 12px;border-radius:10px;border:1px solid var(--ad-border);" />
+              <button id="addMenuItemBtn" class="btn btn-primary" type="button">+ Add Menu Item</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="menu-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Price (ETB)</th>
+                  <th>Discount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminMenuTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Store Settings / Working Hours Panel -->
+        <section id="settingsPanel" class="menu-panel hidden">
+          <div class="hours-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <h2 style="margin:0;color:var(--ad-green);font-size:1.15rem;">🕒 Working Hours &amp; Store Status (Africa/Addis_Ababa · EAT)</h2>
+                <div id="hoursStatusSummary" style="font-size:0.85rem;color:var(--ad-muted);margin-top:4px;">Defaults to Open 24 Hours (24/7).</div>
+              </div>
+              <span id="hoursSaveStatus" style="font-size:0.84rem;font-weight:700;color:#15803d;"></span>
+            </div>
+
+            <form id="hoursForm" class="hours-grid">
+              <label style="font-size:0.8rem;font-weight:700;">Schedule Mode
+                <select id="hoursModeSelect" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--ad-border);background:#fff;">
+                  <option value="OPEN_24_7">Open 24 Hours (Default)</option>
+                  <option value="CUSTOM">Custom Hours</option>
+                </select>
+              </label>
+
+              <label id="customOpenWrap" style="font-size:0.8rem;font-weight:700;">Opening Time (EAT)
+                <input id="hoursOpenTime" type="time" value="09:00" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid var(--ad-border);background:#fff;" />
+              </label>
+
+              <label id="customCloseWrap" style="font-size:0.8rem;font-weight:700;">Closing Time (EAT)
+                <input id="hoursCloseTime" type="time" value="21:00" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid var(--ad-border);background:#fff;" />
+              </label>
+
+              <label style="font-size:0.8rem;font-weight:700;">Manual Override
+                <select id="hoursOverrideSelect" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--ad-border);background:#fff;">
+                  <option value="AUTO">Auto Schedule</option>
+                  <option value="FORCE_OPEN">Force Open</option>
+                  <option value="FORCE_CLOSED">Force Closed</option>
+                </select>
+              </label>
+
+              <label style="font-size:0.8rem;font-weight:700;">TikTok Profile URL
+                <input id="settingsTiktokUrl" type="url" placeholder="https://www.tiktok.com/@diamondtable" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--ad-border);background:#fff;" />
+              </label>
+
+              <label style="font-size:0.8rem;font-weight:700;">Instagram Profile URL
+                <input id="settingsInstagramUrl" type="url" placeholder="https://www.instagram.com/diamondtable" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--ad-border);background:#fff;" />
+              </label>
+
+              <div>
+                <button id="saveHoursBtn" type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Save Store Settings</button>
+              </div>
+            </form>
+            <div id="hoursPreviewText" style="font-size:0.82rem;color:var(--ad-green);font-weight:700;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div id="orderDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--ad-border);padding-bottom:10px;">
+        <div>
+          <h3 id="detailTitle" style="margin:0;color:var(--ad-green);font-size:1.15rem;">Order Details</h3>
+          <div id="detailTimestamp" style="font-size:0.78rem;color:var(--ad-muted);"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="detailStatusPill" class="status-pill status-PENDING">Pending</span>
+          <button id="closeDetailBtn" type="button" class="btn btn-ghost" style="padding:6px 10px;">✕</button>
+        </div>
+      </div>
+
+      <div id="detailBody" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Reject Order Modal -->
+  <div id="rejectModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0;color:var(--ad-red);">Reject Order <span id="rejectOrderCode"></span></h3>
+      <div style="font-size:0.88rem;color:var(--ad-muted);">Choose a quick reason shown on the customer's live tracking page:</div>
+      <div class="reason-grid">
+        <button type="button" class="btn btn-ghost reason-preset" data-reason="Out of Stock">Out of Stock</button>
+        <button type="button" class="btn btn-ghost reason-preset" data-reason="Location Too Far">Location Too Far</button>
+        <button type="button" class="btn btn-ghost reason-preset" data-reason="Unreachable Number">Unreachable Number</button>
+        <button type="button" class="btn btn-ghost reason-preset" data-reason="Closed">Closed</button>
+      </div>
+      <input id="rejectCustomReason" type="text" placeholder="Or type a custom reason..." style="padding:10px 12px;border-radius:10px;border:1px solid var(--ad-border);" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="cancelRejectBtn" type="button" class="btn btn-ghost">Cancel</button>
+        <button id="confirmRejectBtn" type="button" class="btn btn-danger">Confirm Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Menu Item Modal -->
+  <div id="menuModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="menuModalTitle" style="margin:0;color:var(--ad-green);">Add Menu Item</h3>
+      <div id="menuModalError" class="hidden" style="background:var(--ad-red-bg);color:var(--ad-red);padding:9px 12px;border-radius:10px;font-size:0.84rem;font-weight:700;"></div>
+      <form id="menuItemForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input id="editItemId" type="hidden" />
+        <label style="font-size:0.82rem;font-weight:700;">Dish Name *
+          <input id="itemNameInput" type="text" required style="width:100%;margin-top:4px;padding:9px;border-radius:8px;border:1px solid var(--ad-border);" />
+        </label>
+        <label style="font-size:0.82rem;font-weight:700;">Category *
+          <select id="itemCategoryInput" style="width:100%;margin-top:4px;padding:9px;border-radius:8px;border:1px solid var(--ad-border);">
+            <option value="Breakfast">Breakfast</option>
+            <option value="Burger">Burger</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Wrap">Wrap</option>
+            <option value="Sandwich">Sandwich</option>
+            <option value="Sides">Sides</option>
+            <option value="Drinks">Drinks</option>
+          </select>
+        </label>
+        <label style="font-size:0.82rem;font-weight:700;">Price (ETB) *
+          <input id="itemPriceInput" type="number" min="1" required style="width:100%;margin-top:4px;padding:9px;border-radius:8px;border:1px solid var(--ad-border);" />
+        </label>
+        <div style="background:#fbf6eb;border:1px solid #e4d2ad;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:0.82rem;font-weight:700;">Discount Percentage (0–90%)
+            <input id="itemDiscountPct" type="number" min="0" max="90" value="0" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid var(--ad-border);" />
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label style="font-size:0.78rem;font-weight:700;">Discount Start (EAT)
+              <input id="itemDiscountStart" type="datetime-local" style="width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--ad-border);font-size:0.8rem;" />
+            </label>
+            <label style="font-size:0.78rem;font-weight:700;">Discount End (EAT)
+              <input id="itemDiscountEnd" type="datetime-local" style="width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--ad-border);font-size:0.8rem;" />
+            </label>
+          </div>
+          <div style="font-size:0.74rem;color:var(--ad-muted);">Evaluated in Africa/Addis_Ababa (UTC+3). Leave Start blank to begin immediately; leave End blank for no expiry.</div>
+        </div>
+        <label style="font-size:0.82rem;font-weight:700;">Description
+          <textarea id="itemDescInput" rows="2" style="width:100%;margin-top:4px;padding:9px;border-radius:8px;border:1px solid var(--ad-border);"></textarea>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label for="itemImgFile" style="font-size:0.82rem;font-weight:700;">Dish Photo (JPG, PNG, WebP · max 5MB)</label>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img id="itemImgPreview" src="/images/diamond-logo.jpg" alt="Dish preview" style="width:68px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--ad-border);background:#f8faf8;flex-shrink:0;" />
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+              <input id="itemImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="font-size:0.82rem;max-width:100%;" />
+              <span id="itemImgHint" style="font-size:0.75rem;color:var(--ad-muted);">Choose a photo to upload, or leave empty to keep the current photo.</span>
+            </div>
+          </div>
+          <input id="itemImgCurrentUrl" type="hidden" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:700;">
+          <input id="itemAvailInput" type="checkbox" checked /> Available (In Stock)
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button id="cancelMenuModalBtn" type="button" class="btn btn-ghost">Cancel</button>
+          <button id="menuSaveBtn" type="submit" class="btn btn-primary">Save Dish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden 80mm Thermal Receipt Container -->
+  <div id="printTicketRoot"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
